@@ -1,14 +1,17 @@
-# 🧠 Suicide Risk Detection using BERT
+# 🧠 Two-Stage Suicide Risk Detection (BERT + LLM)
 
-This project is a suicide risk classification pipeline using BERT and psychological feature engineering.
+This project implements a two-stage framework for suicide risk detection, combining a fast BERT-based filter with LLM-assisted reasoning for harder cases. The `scripts_rebuttal/` folder contains the main entry points and experiment utilities.
 
 ## 📦 Project Structure
-suicide-risk-detection-pipeline/
-├── data/ # Dataset (CSV)
-├── models/ # Trained models (saved after training)
-├── scripts/ # CLI entry points: train, evaluate, predict
-├── src/ # Core logic (preprocessing, dataset, model, etc.)
-├── requirements.txt # Dependencies
+suicide-risk-detection-v0/
+├── scripts/ # BERT training/evaluation
+├── scripts_rebuttal/ # Two-stage framework + rebuttal experiments
+├── src/ # Core BERT pipeline
+├── src_rebuttal/ # RoBERTa/DeBERTa dataset/model support
+├── fundamental_script/ # LLM fundamental analyzer
+├── prompting_script/ # Prompt configs (no secrets)
+├── train_fundamental/ # Example configs
+├── requirements.txt
 ├── README.md
 
 
@@ -16,50 +19,49 @@ suicide-risk-detection-pipeline/
 
 ## 🛠️ Environment Setup
 
-- **Python version: 3.9.23**
-- **PyTorch: 2.5.0+cu118** (with CUDA 11.8 support)
-- **Transformers: 4.41.1**
+- **Python: 3.9.x**
+- **PyTorch: 2.x**
+- **Transformers: 4.x**
 
-⚠️ *To ensure full compatibility, use Python 3.9.x and match CUDA version to your system.*
+⚠️ Use Python 3.9.x and match CUDA to your system.
 
-### 🔧 Setup (Linux/macOS/Windows):
+### 🔧 Setup (Linux/macOS/Windows)
 
 ```bash
 # Create environment
 python3.9 -m venv .venv
 source .venv/bin/activate    # Windows: .venv\Scripts\activate
 
-# Install dependencies
 pip install -r requirements.txt
+```
 
+## 🚀 How to Run (project root)
 
-## 🚀 How to Run (in the project root directory)
-
-### 1.  Train the model:
-
+### 1) Train BERT
 ```bash
 python scripts/train.py --epochs 3 --batch_size 32 --device cuda
+```
 
-### 2. Evaluate the model:
-python scripts/evaluate.py --model_dir models/
+### 2) Evaluate BERT
+```bash
+python scripts/evaluate.py --model_dir models_general/
+```
 
-### 3. Predict using the model:
-python scripts/predict.py --text "I feel like I want to die tomorrow."
+### 3) Two-stage framework (LLM + BERT)
+```bash
+python scripts_rebuttal/Two_stage_weighted_voting_with_checkpoint.py --data_file Suicide_dataset/New_test.csv
+```
 
 ### Features
-✅ BERT-based classification (bert-base-uncased)
+✅ Two-stage routing (fast BERT filter + LLM deep analysis)
 
-✅ VADER sentiment score analysis
+✅ RoBERTa/DeBERTa support for rebuttal experiments
 
-✅ Suicide keyword and pronoun detection
+✅ Psychological feature engineering and analysis utilities
 
-✅ Risk level scoring (rule-based)
+✅ Source-wise evaluation and error analysis
 
-✅ Stratified train/test split
-
-✅ Support for GPU (--device cuda)
-
-✅ CLI-based modular design
+✅ GPU support via `--device cuda`
 
 ### Disclaimer
 This model is for educational and research purposes only. It is not a substitute for professional mental health assessment or intervention.
@@ -71,7 +73,7 @@ This model is for educational and research purposes only. It is not a substitute
 
 If you find this project useful, please consider giving a ⭐ or citing it:
 
-> Suicide Risk Detection Pipeline (2025).  
-> [https://github.com/Kevin11Kaikai/suicide-risk-detection-pipeline](https://github.com/Kevin11Kaikai/suicide-risk-detection-pipeline)
+> A Robust and Efficient Two-Stage Framework for Suicide Risk Detection on Social Media (2026).  
+> https://github.com/Kevin11Kaikai/A-Robust-and-Efficient-Two-Stage-Framework-for-Suicide-Risk-Detection-on-Social-Media
 
 ---
