@@ -1,3 +1,61 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual envs / builds
+venv/
+.venv/
+build/
+dist/
+*.egg-info/
+
+# Secrets
+**/apikey.py
+*.env
+
+# Models & checkpoints
+*.pkl
+*.safetensors
+checkpoint*.pkl
+models/
+fundamental_models/
+models_general/
+
+# Datasets
+data/
+Suicide_dataset/
+Implicit_dataset/
+
+# Outputs / logs / charts
+evaluation_results/
+output/
+logs/
+analysis_charts/
+gpt5_validation_visualizations/
+results_rebuttal/
+backup_ignored/
+backup_ignored.tar
+backup_ignored.zip
+
+# Generated media/results
+*.png
+*.jpg
+*.jpeg
+*.csv
+*.json
+
+# Allowlisted configs/examples
+!few_shots/*.json
+!train_fundamental/config_example.json
+!train_fundamental/fusion_eval_example.csv
+!scripts/routing_scripts/summary.csv
+
+# IDE/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
 # Ignore contents of these folders
 data/*
 models/*

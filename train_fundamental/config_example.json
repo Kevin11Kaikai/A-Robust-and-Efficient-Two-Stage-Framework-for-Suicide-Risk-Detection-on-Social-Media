@@ -1,0 +1,9 @@
+{
+  "fast_mode": false,
+  "sample_size": 50000,
+  "svm_timeout": 600,
+  "use_gpu": true,
+  "use_fast_svm": true,
+  "svm_ensemble_size": 5,
+  "models": ["RandomForest", "LinearSVC", "XGBoost"]
+}

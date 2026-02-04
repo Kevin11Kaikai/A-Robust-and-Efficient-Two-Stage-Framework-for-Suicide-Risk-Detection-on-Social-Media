@@ -1,0 +1,4 @@
+text,true_label,randomforest_prediction,randomforest_probability,linearsvc_prediction,linearsvc_probability,sgdclassifier_prediction,sgdclassifier_probability,logisticregression_prediction,logisticregression_probability,gradientboosting_prediction,gradientboosting_probability,xgboost_prediction,xgboost_probability,source,stage2_id,processing_stage
+"I feel so hopeless and want to end it all",1,1,0.85,1,0.78,1,0.82,1,0.88,1,0.91,1,0.89,Suicide_Detection,-1,stage1
+"Just had a great day at work!",0,0,0.15,0,0.22,0,0.18,0,0.12,0,0.09,0,0.11,implicit_suicide,123,stage2
+"Life is beautiful and worth living",0,0,0.08,0,0.15,0,0.12,0,0.05,0,0.03,0,0.07,implicit_suicide,456,stage2

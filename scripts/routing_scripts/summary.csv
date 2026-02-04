@@ -1,0 +1,6 @@
+tier_id,tier_name,min_score,max_score,action_description
+1,"Confident Non-Suicide",0.0,0.08,"Automatically classify as Non-suicide and generate a simple rationale."
+2,"Undecided (Moderate Non-suicide Leaning)",0.08,0.30,"Flag for review and use RAG to provide clinical context."
+3,"Undecided (Complex / High Ambiguity)",0.30,0.70,"Escalate to multi-agent system for a simulated expert consultation."
+4,"Undecided (Moderate Suicide Leaning)",0.70,0.85,"Flag for review and use RAG to find supporting evidence for risk."
+5,"Confident Suicide",0.85,1.0,"Immediately trigger a high-priority alert and classify as Suicide."

@@ -1,0 +1,37 @@
+# Cursor Rules — Suicide Risk Detection (SRD)
+
+## ALWAYS 
+- ALWAYS activate `conda activate suicide-risk-2` before running any code or tasks.
+- ALWAYS use `python>=3.9` and install deps from `requirements.txt`.
+- ALWAYS place new code under `src/` following existing module layout and naming.
+- ALWAYS write tests for new functions (pytest), keep coverage ≥ 80%.
+- ALWAYS run `ruff` + `black` + `mypy` before committing (see scripts/lint.sh).
+- ALWAYS protect data privacy: NEVER paste real user data/secrets into prompts, code, or logs.
+
+## NEVER
+- NEVER change dataset splits or file names without updating `data/README.md`.
+- NEVER commit secrets (.env, keys) or large raw data; use `.gitignore`.
+- NEVER generate evaluation claims without saving artifacts to `evaluation_results/`.
+
+## Project Context
+- Goal: LLM-enhanced **Suicide Risk Detection** pipeline (classification + explanation routed by confidence).
+- Key dirs: `data/`, `src/`, `scripts/`, `evaluation_results/`, `ICLR_Paper/`.
+- Entrypoints: `python suicide_risk_detector.py` (training/inference as documented in README).
+
+## Code Style & QA
+- Format: `black`; Lint: `ruff`; Types: `mypy --strict`.
+- Docstrings: Google style; public funcs/classes must include examples.
+- Commits: Conventional Commits (feat/fix/docs/test/chore).
+
+## Tasks the AI should perform 
+- If asked to “add a model”, generate: (1) module in `src/models/`, (2) unit tests in `tests/`, 
+  (3) CLI hook in `scripts/`, (4) update README + usage, (5) add eval step saving to `evaluation_results/`.
+- If modifying data pipeline, propose schema diff and backward-compat plan before code.
+
+## Reproducibility
+- Provide seed control; save config to `evaluation_results/run-YYYYmmdd-HHMM/config.yaml`.
+- Log metrics + confusion matrices; export CSV + plots.
+
+## Safety & Ethics Notes
+- Use only anonymized/approved datasets; follow privacy policy. 
+- Generated responses for examples must be synthetic; do not claim clinical advice.
